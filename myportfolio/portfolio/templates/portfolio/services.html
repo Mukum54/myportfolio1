@@ -1,0 +1,175 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Services - CyberWeb UI/UX Designer{% endblock %}
+
+{% block content %}
+<!-- Services Hero Section -->
+<section class="services-hero">
+    <div class="services-hero-content">
+        <div class="services-badge">
+            <span>🚀 What I Offer</span>
+        </div>
+        <h1 class="services-title">
+            Comprehensive <span class="highlight">Digital Solutions</span>
+        </h1>
+        <p class="services-description">
+            From concept to deployment, I deliver end-to-end digital experiences 
+            that drive results and exceed expectations.
+        </p>
+    </div>
+    <div class="services-hero-visual">
+        <div class="floating-tech">
+            <div class="tech-icon" data-tech="react">⚛️</div>
+            <div class="tech-icon" data-tech="django">🐍</div>
+            <div class="tech-icon" data-tech="figma">🎨</div>
+            <div class="tech-icon" data-tech="js">⚡</div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid Section -->
+<section class="services-section">
+    <div class="container">
+        <div class="services-grid" id="servicesGrid">
+            {% for service in services %}
+            <div class="service-card" data-delay="{{ service.delay }}">
+                <div class="service-card-inner">
+                    <!-- Front of Card -->
+                    <div class="service-card-front">
+                        <div class="service-icon" style="color: {{ service.color }}">
+                            <i class="{{ service.icon }}"></i>
+                        </div>
+                        <h3 class="service-title">{{ service.title }}</h3>
+                        <p class="service-description">{{ service.description }}</p>
+                        <div class="service-cta">
+                            <span>Learn More</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- Back of Card (Flip Content) -->
+                    <div class="service-card-back">
+                        <h4>What I Deliver</h4>
+                        <ul class="service-features " style="color: white;">
+                            {% for feature in service.features %}
+                            <li>
+                                <i class="fas fa-check" style="color: {{ service.color }}"></i>
+                                {{ feature }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        <div class="service-action">
+                            <button class="btn-service" style="background: {{ service.color }}">
+                                Start Project
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hover Effect Element -->
+                <div class="service-glow" style="background: radial-gradient(circle, {{ service.color }}20 0%, transparent 70%);"></div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Tech Stack Section -->
+<section class="tech-stack-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Technologies I Master</h2>
+            <p>Modern tools and frameworks for exceptional results</p>
+        </div>
+        
+        <div class="tech-stack">
+            <div class="tech-category">
+                <h3>Frontend</h3>
+                <div class="tech-items">
+                    <div class="tech-item" data-skill="95">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                        <span>React</span>
+                    </div>
+                    <div class="tech-item" data-skill="90">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue">
+                        <span>Vue.js</span>
+                    </div>
+                    <div class="tech-item" data-skill="98">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="tech-item" data-skill="95">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript">
+                        <span>TypeScript</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-category">
+                <h3>Backend</h3>
+                <div class="tech-items">
+                    <div class="tech-item" data-skill="90">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django">
+                        <span>Django</span>
+                    </div>
+                    <div class="tech-item" data-skill="85">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                        <span>Python</span>
+                    </div>
+                    <div class="tech-item" data-skill="80">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+                        <span>Node.js</span>
+                    </div>
+                    <div class="tech-item" data-skill="88">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL">
+                        <span>PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tech-category">
+                <h3>Design & Tools</h3>
+                <div class="tech-items">
+                    <div class="tech-item" data-skill="92">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="Figma">
+                        <span>Figma</span>
+                    </div>
+                    <div class="tech-item" data-skill="85">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xd/xd-plain.svg" alt="Adobe XD">
+                        <span>Adobe XD</span>
+                    </div>
+                    <div class="tech-item" data-skill="90">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                        <span>Git</span>
+                    </div>
+                    <div class="tech-item" data-skill="75">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker">
+                        <span>Docker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="services-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Ready to Bring Your Idea to Life?</h2>
+            <p>Let's discuss your project and create something amazing together</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-large">
+                    <i class="fas fa-rocket"></i>
+                    Start Your Project
+                </a>
+                <a href="{% url 'about' %}" class="btn btn-secondary">
+                    <i class="fas fa-user"></i>
+                    Learn About Me
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

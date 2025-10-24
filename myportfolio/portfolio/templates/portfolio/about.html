@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Me - CyberWeb UI/UX Designer{% endblock %}
+
+{% block content %}
+<!-- About Hero Section -->
+<section class="about-hero">
+    <div class="container">
+        <div class="about-hero-content">
+            <!-- Left Column - Personal Info -->
+            <div class="personal-info">
+                <div class="profile-header">
+                    <div class="profile-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="status-indicator"></div>
+                    </div>
+                    <div class="profile-info">
+                        <h1>{{ personal_info.name }}</h1>
+                        <p class="title">{{ personal_info.title }}</p>
+                        <div class="location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            {{ personal_info.location }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="personal-details">
+                    <div class="detail-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <span class="label">Email</span>
+                            <span class="value">{{ personal_info.email }}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <span class="label">Phone</span>
+                            <span class="value">{{ personal_info.phone }}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-briefcase"></i>
+                        <div>
+                            <span class="label">Freelance</span>
+                            <span class="value available">{{ personal_info.freelance }}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <span class="label">Experience</span>
+                            <span class="value">{{ personal_info.experience }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div class="about-social">
+                    <a href="{{ social_links.github }}" target="_blank" class="social-link github">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="{{ social_links.linkedin }}" target="_blank" class="social-link linkedin">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    <a href="{{ social_links.facebook }}" target="_blank" class="social-link facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Column - Introduction -->
+            <div class="introduction">
+                <div class="intro-badge">
+                    <i class="fas fa-star"></i>
+                    <span>About Me</span>
+                </div>
+                <h2 class="intro-title">
+                    Crafting Digital Experiences with <span class="highlight">Passion & Precision</span>
+                </h2>
+                <div class="intro-content">
+                    <p>
+                        Hello! I'm a passionate UI/UX designer and full-stack developer with {{ personal_info.experience }} of experience 
+                        in creating digital solutions that not only look beautiful but also solve real-world problems.
+                    </p>
+                    <p>
+                        My journey began with a curiosity about how things work, which evolved into a love for creating 
+                        intuitive user experiences and robust technical solutions. I believe in the power of design 
+                        thinking and clean code to transform ideas into impactful digital products.
+                    </p>
+                    <div class="signature">
+                        <img src="{% static 'images/signature.png' %}" alt="Signature" class="signature-image">
+                        <span class="signature-name">{{ personal_info.name }}</span>
+                    </div>
+                </div>
+
+                <!-- Fun Facts -->
+                <div class="fun-facts">
+                    {% for fact in fun_facts %}
+                    <div class="fact-item">
+                        <div class="fact-icon">
+                            <i class="{{ fact.icon }}"></i>
+                        </div>
+                        <div class="fact-content">
+                            <div class="fact-number" data-count="{{ fact.number|cut:'+' }}">0{{ fact.number|slice:'-1:' }}</div>
+                            <div class="fact-text">{{ fact.text }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<!-- <section class="skills-section">
+    <div class="container">
+        <div class="section-header">
+            <h2>My <span class="highlight">Skills</span> & Expertise</h2>
+            <p>Continuously learning and mastering new technologies</p>
+        </div>
+
+        <div class="skills-grid">
+            {% for skill in skills %}
+            <div class="skill-card">
+                <div class="skill-header">
+                    <div class="skill-icon" style="color: {{ skill.color }};">
+                        <i class="{{ skill.icon }}"></i>
+                    </div>
+                    <div class="skill-info">
+                        <h3>{{ skill.name }}</h3>
+                        <div class="skill-percentage" data-percentage="{{ skill.percentage }}">0%</div>
+                    </div>
+                </div>
+                <div class="skill-progress">
+                    <div class="progress-track">
+                        <div class="progress-bar" style="background: {{ skill.color }}; width: 0%;"></div>
+                    </div>
+                </div>
+                <div class="skill-description">
+                    Mastering {{ skill.name }} through years of practical experience and continuous learning.
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section> -->
+
+<!-- Experience & Education Section -->
+<section class="experience-section">
+    <div class="container">
+        <div class="experience-header">
+            <h2>My <span class="highlight">Journey</span></h2>
+            <p>Professional experience and educational background</p>
+        </div>
+
+        <div class="timeline">
+            {% for item in experience %}
+            <div class="timeline-item {% if item.type == 'education' %}education{% else %}work{% endif %}">
+                <div class="timeline-marker">
+                    <div class="marker-icon">
+                        {% if item.type == 'education' %}
+                        <i class="fas fa-graduation-cap"></i>
+                        {% else %}
+                        <i class="fas fa-briefcase"></i>
+                        {% endif %}
+                    </div>
+                    <div class="marker-line"></div>
+                </div>
+                <div class="timeline-content">
+                    <div class="timeline-header">
+                        <h3>{{ item.title }}</h3>
+                        <span class="timeline-period">{{ item.period }}</span>
+                    </div>
+                    <div class="timeline-company">{{ item.company }}</div>
+                    <p class="timeline-description">{{ item.description }}</p>
+                    <div class="timeline-achievements">
+                        <h4>Key Achievements:</h4>
+                        <ul>
+                            {% for achievement in item.achievements %}
+                            <li>{{ achievement }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="about-cta">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Let's Work Together!</h2>
+            <p>I'm always excited to take on new challenges and collaborate on interesting projects.</p>
+            <div class="cta-actions">
+                <a href="{% url 'contact' %}" class="btn btn-primary btn-large">
+                    <i class="fas fa-paper-plane"></i>
+                    Get In Touch
+                </a>
+                <a href="{% url 'services' %}" class="btn btn-secondary">
+                    <i class="fas fa-eye"></i>
+                    View My Work
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,342 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Contact Me - CyberWeb UI/UX Designer{% endblock %}
+
+{% block content %}
+<!-- Contact Hero Section -->
+<section class="contact-hero">
+    <div class="container">
+        <div class="contact-hero-content">
+            <div class="hero-text">
+                <div class="contact-badge">
+                    <i class="fas fa-paper-plane"></i>
+                    <span>Get In Touch</span>
+                </div>
+                <h1 class="hero-title">
+                    Let's Create Something <span class="highlight">Amazing</span> Together
+                </h1>
+                <p class="hero-description">
+                    Ready to bring your ideas to life? I'm here to help you build 
+                    exceptional digital experiences. Let's discuss your project!
+                </p>
+                
+                <!-- Quick Stats -->
+                <div class="contact-stats">
+                    <div class="stat">
+                        <div class="stat-number" data-count="24">0</div>
+                        <div class="stat-label">Hour Response</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">Projects Done</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number" data-count="100">0</div>
+                        <div class="stat-label">% Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="floating-elements">
+                    <div class="element message">💬</div>
+                    <div class="element phone">📱</div>
+                    <div class="element email">📧</div>
+                    <div class="element rocket">🚀</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Main Section -->
+<section class="contact-main">
+    <div class="container">
+        <div class="contact-grid">
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <div class="info-header">
+                    <h2>Let's Start a Conversation</h2>
+                    <p>Choose your preferred way to get in touch</p>
+                </div>
+                
+                <!-- Contact Methods -->
+                <div class="contact-methods">
+                    <!-- Phone -->
+                    <div class="contact-method" data-method="phone">
+                        <div class="method-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Call Me</h3>
+                            <p>{{ contact_info.phone }}</p>
+                            <span class="method-status available">Available Now</span>
+                        </div>
+                        <a href="tel:{{ contact_info.phone|cut:' ' }}" class="method-action">
+                            <i class="fas fa-phone-alt"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="contact-method" data-method="email">
+                        <div class="method-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Email Me</h3>
+                            <p>{{ contact_info.email }}</p>
+                            <span class="method-status">{{ contact_info.response_time }}</span>
+                        </div>
+                        <a href="mailto:{{ contact_info.email }}" class="method-action">
+                            <i class="fas fa-paper-plane"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Location -->
+                    <div class="contact-method" data-method="location">
+                        <div class="method-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="method-content">
+                            <h3>Location</h3>
+                            <p>{{ contact_info.location }}</p>
+                            <span class="method-status">{{ contact_info.working_hours }}</span>
+                        </div>
+                        <button class="method-action" onclick="showMap()">
+                            <i class="fas fa-map"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Social Connect
+                <div class="social-connect">
+                    <h3>Follow Me</h3>
+                    <div class="social-links">
+                        <a href="https://github.com/yourusername" target="_blank" class="social-link github">
+                            <i class="fab fa-github"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://linkedin.com/in/yourusername" target="_blank" class="social-link linkedin">
+                            <i class="fab fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://facebook.com/yourusername" target="_blank" class="social-link facebook">
+                            <i class="fab fa-facebook"></i>
+                            <span>Facebook</span>
+                        </a>
+                    </div>
+                </div> -->
+            </div>
+            
+            <!-- Contact Form -->
+            <div class="contact-form-container">
+                <div class="form-header">
+                    <h2>Send a Message</h2>
+                    <p>Fill out the form below and I'll get back to you ASAP</p>
+                </div>
+                
+                <form method="post" class="contact-form" id="contactForm">
+                    {% csrf_token %}
+                    
+                    <!-- Form Progress -->
+                    <div class="form-progress">
+                        <div class="progress-steps">
+                            <div class="step active" data-step="1">
+                                <span class="step-number">1</span>
+                                <span class="step-label">Basic Info</span>
+                            </div>
+                            <div class="step" data-step="2">
+                                <span class="step-number">2</span>
+                                <span class="step-label">Message</span>
+                            </div>
+                            <div class="step" data-step="3">
+                                <span class="step-number">3</span>
+                                <span class="step-label">Review</span>
+                            </div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 33.33%"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 1: Basic Information -->
+                    <div class="form-step active" data-step="1">
+                        <div class="form-group dual-inputs">
+                            <div class="input-group">
+                                <label for="{{ form.name.id_for_label }}">
+                                    <i class="fas fa-user"></i>
+                                    Full Name *
+                                </label>
+                                {{ form.name }}
+                                <div class="input-feedback"></div>
+                            </div>
+                            <div class="input-group">
+                                <label for="{{ form.email.id_for_label }}">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Address *
+                                </label>
+                                {{ form.email }}
+                                <div class="input-feedback"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <div class="input-group">
+                                <label for="{{ form.subject.id_for_label }}">
+                                    <i class="fas fa-tag"></i>
+                                    Subject *
+                                </label>
+                                {{ form.subject }}
+                                <div class="input-feedback"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-next" data-next="2">
+                                Next Step
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 2: Message -->
+                    <div class="form-step" data-step="2">
+                        <div class="form-group">
+                            <div class="input-group">
+                                <label for="{{ form.message.id_for_label }}">
+                                    <i class="fas fa-comment"></i>
+                                    Your Message *
+                                </label>
+                                {{ form.message }}
+                                <div class="message-counter">
+                                    <span class="char-count">0</span>/500 characters
+                                </div>
+                                <div class="input-feedback"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Project Type Selection -->
+                        <div class="project-type">
+                            <label>Project Type (Optional)</label>
+                            <div class="type-options">
+                                <div class="type-option" data-type="web-design">
+                                    <i class="fas fa-palette"></i>
+                                    <span>Web Design</span>
+                                </div>
+                                <div class="type-option" data-type="web-dev">
+                                    <i class="fas fa-code"></i>
+                                    <span>Web Development</span>
+                                </div>
+                                <div class="type-option" data-type="consultation">
+                                    <i class="fas fa-chart-line"></i>
+                                    <span>Consultation</span>
+                                </div>
+                                <div class="type-option" data-type="other">
+                                    <i class="fas fa-ellipsis-h"></i>
+                                    <span>Other</span>
+                                </div>
+                            </div>
+                            <input type="hidden" name="project_type" id="projectType">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-prev" data-prev="1">
+                                <i class="fas fa-arrow-left"></i>
+                                Previous
+                            </button>
+                            <button type="button" class="btn btn-next" data-next="3">
+                                Review & Send
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Step 3: Review & Submit -->
+                    <div class="form-step" data-step="3">
+                        <div class="review-section">
+                            <h3>Review Your Message</h3>
+                            <div class="review-content">
+                                <div class="review-item">
+                                    <strong>Name:</strong>
+                                    <span id="review-name">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <strong>Email:</strong>
+                                    <span id="review-email">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <strong>Subject:</strong>
+                                    <span id="review-subject">-</span>
+                                </div>
+                                <div class="review-item">
+                                    <strong>Project Type:</strong>
+                                    <span id="review-type">Not specified</span>
+                                </div>
+                                <div class="review-item full-width">
+                                    <strong>Message:</strong>
+                                    <p id="review-message">-</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-prev" data-prev="2">
+                                <i class="fas fa-arrow-left"></i>
+                                Edit Message
+                            </button>
+                            <button type="submit" class="btn btn-primary btn-submit">
+                                <i class="fas fa-paper-plane"></i>
+                                Send Message
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- Form Status -->
+                <div class="form-status">
+                    <div class="status-item">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Your information is secure and encrypted</span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Response time: {{ contact_info.response_time }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Map Modal -->
+<div class="map-modal" id="mapModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>My Location</h3>
+            <button class="modal-close" onclick="hideMap()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="map-placeholder">
+                <i class="fas fa-map-marked-alt"></i>
+                <p>Interactive Map Coming Soon</p>
+                <span>{{ contact_info.location }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Animation -->
+<div class="success-animation" id="successAnimation">
+    <div class="success-content">
+        <div class="success-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <h3>Message Sent Successfully!</h3>
+        <p>Thank you for reaching out. I'll get back to you soon.</p>
+        <button class="btn" onclick="hideSuccess()">Close</button>
+    </div>
+</div>
+{% endblock %}

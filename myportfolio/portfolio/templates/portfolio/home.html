@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+
+{% block title %}CyberWeb UI/UX Designer - Portfolio{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <span>🎨 UI/UX Designer</span>
+        </div>
+        <h1 class="hero-title">
+            Crafting Digital
+            <span class="highlight">Experiences</span>
+            That Inspire
+        </h1>
+        <p class="hero-description">
+            Join me across platforms where I share my latest projects, insights about web development, and connect with the tech community.
+        </p>
+        <div class="hero-actions">
+            <a href="{% url 'contact' %}" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+                Hire Me
+            </a>
+            <a href="{% url 'about' %}" class="btn btn-secondary">
+                <i class="fas fa-user"></i>
+                About Me
+            </a>
+        </div>
+    </div>
+    <!-- <div class="hero-visual">
+        <div class="floating-shapes">
+            <div class="shape shape-1">r</div>
+            <div class="shape shape-2">r</div>
+            <div class="shape shape-3">e</div>
+        </div>
+    </div> -->
+</section>
+
+
+<!-- Services Showcase Section -->
+<section class="services-showcase">
+    <div class="container">
+        <!-- Section Header -->
+        <div class="showcase-header">
+            <div class="section-badge">
+                <i class="fas fa-rocket"></i>
+                <span>What I Do</span>
+            </div>
+            <h2 class="section-title">
+                Crafting <span class="highlight">Digital Excellence</span>
+            </h2>
+            <p class="section-description">
+                I transform ideas into powerful digital experiences through comprehensive 
+                development and design services.
+            </p>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="showcase-grid">
+            {% for service in featured_services %}
+            <div class="service-showcase-card" data-service="{{ service.title|lower }}">
+                <!-- Main Card -->
+                <div class="service-main">
+                    <div class="service-icon-wrapper" style="background: {{ service.color }}20; border-color: {{ service.color }}40;">
+                        <i class="{{ service.icon }}" style="color: {{ service.color }};"></i>
+                    </div>
+                    <h3 class="service-title" style="color: {{ service.color }};">{{ service.title }}</h3>
+                    <p class="service-description">{{ service.description }}</p>
+                    
+                    <!-- Features List -->
+                    <ul class="service-features">
+                        {% for feature in service.features %}
+                        <li>
+                            <i class="fas fa-check" style="color: {{ service.color }};"></i>
+                            {{ feature }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <!-- Hover Card -->
+                <div class="service-hover">
+                    <div class="hover-content">
+                        <h4>Why Choose This?</h4>
+                        <ul class="hover-features">
+                            <li>✅ Industry Best Practices</li>
+                            <li>✅ Latest Technologies</li>
+                            <li>✅ Performance Optimized</li>
+                            <li>✅ SEO Friendly</li>
+                        </ul>
+                        <div class="service-cta">
+                            <a href="{% url 'services' %}" class="btn-hover" style="background: {{ service.color }};">
+                                Learn More
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Animated Background Elements -->
+                <div class="service-glow" style="background: radial-gradient(circle, {{ service.color }}15 0%, transparent 70%);"></div>
+                <div class="service-particles">
+                    <div class="particle" style="background: {{ service.color }};"></div>
+                    <div class="particle" style="background: {{ service.color }};"></div>
+                    <div class="particle" style="background: {{ service.color }};"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- CTA Section -->
+        <div class="showcase-cta">
+            <div class="cta-content">
+                <h3>Ready to Start Your Project?</h3>
+                <p>Let's discuss how I can help bring your vision to life with the right technology and design.</p>
+                <div class="cta-actions">
+                    <a href="{% url 'services' %}" class="btn btn-primary">
+                        <i class="fas fa-eye"></i>
+                        View All Services
+                    </a>
+                    <a href="{% url 'contact' %}" class="btn btn-secondary">
+                        <i class="fas fa-paper-plane"></i>
+                        Get In Touch
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Animated Elements -->
+            <div class="cta-visual">
+                <div class="floating-element element-1">🚀</div>
+                <div class="floating-element element-2">💡</div>
+                <div class="floating-element element-3">⭐</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+<!-- Social Media & Connect Section -->
+<section class="social-section">
+    <div class="container">
+        <div class="social-content">
+            <!-- Left Side - Introduction -->
+            <div class="social-intro">
+                <div class="social-badge">
+                    <i class="fas fa-share-alt"></i>
+                    <span>Let's Connect</span>
+                </div>
+                <h2 class="social-title">
+                    Follow My <span class="highlight">Digital Journey</span>
+                </h2>
+                <p class="social-description">
+                    Join me across platforms where I share my latest projects, 
+                    insights about web development, and connect with the tech community.
+                </p>
+                
+                <!-- Stats -->
+                <div class="social-stats">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="50">0</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="25">0</div>
+                        <div class="stat-label">Contributions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5">0</div>
+                        <div class="stat-label">Years Experience</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Social Platforms -->
+            <div class="social-platforms">
+                <!-- GitHub Card -->
+                <div class="platform-card github-card" data-platform="github">
+                    <div class="platform-header">
+                        <div class="platform-icon">
+                            <i class="fab fa-github"></i>
+                        </div>
+                        <div class="platform-info">
+                            <h3>GitHub</h3>
+                            <span class="platform-handle">@mukum54</span>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value" data-count="120">0</div>
+                            <div class="stat-label">Repositories</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" data-count="1.2">0</div>
+                            <div class="stat-label">K Followers</div>
+                        </div>
+                    </div>
+
+                    <p class="platform-description">
+                        Explore my open-source projects, contributions, and coding experiments.
+                    </p>
+
+                    <div class="platform-actions">
+                        <a href="{{ social_links.github }}" target="_blank" class="platform-btn github-btn">
+                            <i class="fab fa-github"></i>
+                            View Profile
+                        </a>
+                        <div class="recent-activity">
+                            <span class="activity-dot"></span>
+                            <span class="activity-text">Recently active</span>
+                        </div>
+                    </div>
+
+                    <!-- Animated Code Background -->
+                    <div class="code-background">
+                        <div class="code-line">function createMagic() {</div>
+                        <div class="code-line">&nbsp;&nbsp;return awesomeCode;</div>
+                        <div class="code-line">}</div>
+                    </div>
+                </div>
+
+                <!-- LinkedIn Card -->
+                <div class="platform-card linkedin-card" data-platform="linkedin">
+                    <div class="platform-header">
+                        <div class="platform-icon">
+                            <i class="fab fa-linkedin"></i>
+                        </div>
+                        <div class="platform-info">
+                            <h3>LinkedIn</h3>
+                            <span class="platform-handle">Mukum Dieudonne</span>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value" data-count="500">0</div>
+                            <div class="stat-label">Connections</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" data-count="5">0</div>
+                            <div class="stat-label">Years XP</div>
+                        </div>
+                    </div>
+
+                    <p class="platform-description">
+                        Professional network and career updates. Let's connect and grow together.
+                    </p>
+
+                    <div class="platform-actions">
+                        <a href="{{ social_links.linkedin }}" target="_blank" class="platform-btn linkedin-btn">
+                            <i class="fab fa-linkedin"></i>
+                            Connect
+                        </a>
+                        <div class="profile-badge">
+                            <i class="fas fa-badge-check"></i>
+                            <span>Open for opportunities</span>
+                        </div>
+                    </div>
+
+                    <!-- Network Visualization -->
+                    <div class="network-visual">
+                        <div class="network-node main-node"></div>
+                        <div class="network-node"></div>
+                        <div class="network-node"></div>
+                        <div class="network-node"></div>
+                        <div class="network-node"></div>
+                    </div>
+                </div>
+
+                <!-- Facebook Card -->
+                <div class="platform-card facebook-card" data-platform="facebook">
+                    <div class="platform-header">
+                        <div class="platform-icon">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <div class="platform-info">
+                            <h3>Facebook</h3>
+                            <span class="platform-handle">Mukum Dieudonne</span>
+                        </div>
+                    </div>
+                    
+                    <div class="platform-stats">
+                        <div class="stat">
+                            <div class="stat-value" data-count="2.5">0</div>
+                            <div class="stat-label">K Friends</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" data-count="150">0</div>
+                            <div class="stat-label">Posts</div>
+                        </div>
+                    </div>
+
+                    <p class="platform-description">
+                        Personal updates, tech insights, and community engagement.
+                    </p>
+
+                    <div class="platform-actions">
+                        <a href="{{ social_links.facebook }}" target="_blank" class="platform-btn facebook-btn">
+                            <i class="fab fa-facebook"></i>
+                            Follow
+                        </a>
+                        <div class="online-status">
+                            <span class="status-dot"></span>
+                            <span class="status-text">Active recently</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Waves Background -->
+                    <div class="social-waves">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Connect Bar -->
+        <div class="quick-connect">
+            <div class="connect-text">
+                <i class="fas fa-bolt"></i>
+                <span>Quick Connect</span>
+            </div>
+            <div class="connect-links">
+                <a href="{{ social_links.github }}" target="_blank" class="quick-link github-quick">
+                    <i class="fab fa-github"></i>
+                </a>
+                <a href="{{ social_links.linkedin }}" target="_blank" class="quick-link linkedin-quick">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="{{ social_links.facebook }}" target="_blank" class="quick-link facebook-quick">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="mailto:mukumdieudonne885@gmail.com" class="quick-link email-quick">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock %}
